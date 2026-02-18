@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookit Admin</title>
+    <link rel="stylesheet" href="/admin/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Bookit Admin</h1>
+        <p>Manage users, hotels, and bookings in the same database as the mobile app.</p>
+      </header>
+
+      <section id="login-view" class="card">
+        <h2>Admin Login</h2>
+        <form id="login-form">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="username" required />
+
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required />
+
+          <button type="submit">Sign In</button>
+        </form>
+      </section>
+
+      <section id="dashboard-view" class="hidden">
+        <div class="topbar card">
+          <div>
+            <h2 id="admin-name">Dashboard</h2>
+            <p id="admin-email"></p>
+          </div>
+          <div class="topbar-actions">
+            <button id="refresh-all" class="secondary">Refresh</button>
+            <button id="logout" class="danger">Logout</button>
+          </div>
+        </div>
+
+        <div class="tabs card">
+          <button class="tab active" data-tab="users">Users</button>
+          <button class="tab" data-tab="hotels">Hotels</button>
+          <button class="tab" data-tab="bookings">Bookings</button>
+        </div>
+
+        <div id="tab-users" class="card tab-content active">
+          <h3>Users</h3>
+          <div id="users-table"></div>
+        </div>
+
+        <div id="tab-hotels" class="card tab-content">
+          <h3>Hotels</h3>
+          <form id="create-hotel-form" class="inline-form">
+            <input id="hotel-name" placeholder="Name" required />
+            <input id="hotel-city" placeholder="City" />
+            <input id="hotel-address" placeholder="Address" />
+            <input id="hotel-price" placeholder="Price per night" type="number" min="0" step="0.01" required />
+            <input id="hotel-description" placeholder="Description" />
+            <button type="submit">Add Hotel</button>
+          </form>
+          <div id="hotels-table"></div>
+        </div>
+
+        <div id="tab-bookings" class="card tab-content">
+          <h3>Bookings</h3>
+          <div id="bookings-table"></div>
+        </div>
+      </section>
+
+      <div id="message" class="hidden"></div>
+    </div>
+
+    <script src="/admin/app.js"></script>
+  </body>
+</html>
